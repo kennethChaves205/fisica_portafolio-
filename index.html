@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio de Evidencias – Física I | CENFOTEC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">⚛</span>
+      <span class="nav-title">Física I – Portafolio</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" class="nav-link">Inicio</a></li>
+      <li><a href="#intro" class="nav-link">Introducción</a></li>
+      <li><a href="#temas" class="nav-link">Temas</a></li>
+      <li><a href="#conclusion" class="nav-link">Conclusión</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Universidad CENFOTEC · Curso FUN-18</p>
+      <h1 class="hero-title">
+        Portafolio de<br />
+        <span class="hero-accent">Evidencias</span>
+      </h1>
+      <p class="hero-subtitle">Física I — Avance 1</p>
+      <div class="hero-meta">
+        <span class="meta-badge">Periodo 2026 – C2</span>
+        <span class="meta-badge">Sección FCV2</span>
+        <span class="meta-badge">Docente: Andrés Castro N.</span>
+      </div>
+      <a href="#intro" class="hero-cta">Explorar portafolio <span>↓</span></a>
+    </div>
+    <div class="hero-formula" aria-hidden="true">F = ma</div>
+  </section>
+
+  <!-- ── INTRO ── -->
+  <section class="intro-section" id="intro">
+    <div class="container">
+      <div class="section-label">Contexto</div>
+      <h2 class="section-title">Física en el Software</h2>
+      <p class="intro-text">
+        La física es una herramienta fundamental en el desarrollo de software moderno. Este portafolio
+        muestra aplicaciones reales de conceptos físicos en videojuegos, simuladores, robótica,
+        motores gráficos y sistemas tecnológicos. Cada entrada documenta un caso concreto donde una
+        ley o principio físico resuelve un problema de ingeniería de software de forma más precisa y
+        eficiente que las alternativas no-físicas.
+      </p>
+      <div class="intro-stats">
+        <div class="stat-card">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Temas documentados</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">5</span>
+          <span class="stat-label">Semanas cubiertas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Simulaciones interactivas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TEMAS ── -->
+  <section class="temas-section" id="temas">
+    <div class="container">
+      <div class="section-label">Módulos</div>
+      <h2 class="section-title">Temas del Avance 1</h2>
+      <p class="section-sub">Cinemática · Dinámica · Leyes de Conservación</p>
+
+      <!-- TEMA 1 -->
+      <article class="tema-card" id="tema1" data-tema="1">
+        <div class="tema-header">
+          <div class="tema-number">01</div>
+          <div class="tema-meta">
+            <span class="tema-module">Cinemática</span>
+            <h3 class="tema-title">Movimiento en 3 Dimensiones</h3>
+          </div>
+          <div class="tema-icon">🛸</div>
+        </div>
+        <div class="tema-body">
+          <div class="tema-cols">
+            <div class="tema-info">
+              <div class="info-block">
+                <h4>Caso Específico</h4>
+                <p>Sistema de navegación de <strong>drones autónomos</strong>: el firmware calcula en tiempo real la posición tridimensional del vehículo para planificar rutas, evitar obstáculos y mantener la altitud deseada sin intervención humana.</p>
+              </div>
+              <div class="info-block">
+                <h4>Concepto Físico Aplicado</h4>
+                <div class="equation-box">
+                  <code>r⃗ = x î + y ĵ + z k̂</code>
+                </div>
+                <p>El vector de posición tridimensional descompone la ubicación del dron en sus componentes cartesianos, permitiendo operar sobre cada eje de forma independiente.</p>
+              </div>
+              <div class="info-block">
+                <h4>Justificación</h4>
+                <p>Sin este modelo vectorial, el algoritmo necesitaría precalcular millones de trayectorias para cada combinación de obstáculo-destino. Con <code>r⃗</code>, el sistema computa la posición actual en cualquier instante y re-planifica en microsegundos cuando aparece un nuevo obstáculo, reduciendo la memoria y el tiempo de respuesta drásticamente.</p>
+              </div>
+            </div>
+            <div class="tema-sim">
+              <h4>Simulación: Navegación 3D de Dron</h4>
+              <canvas id="canvas1" width="380" height="280" class="sim-canvas"></canvas>
+              <div class="sim-controls">
+                <button class="sim-btn" onclick="resetSim1()">↺ Reiniciar</button>
+                <span class="sim-info" id="info1">Pos: (0, 0, 0)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TEMA 2 -->
+      <article class="tema-card" id="tema2" data-tema="2">
+        <div class="tema-header">
+          <div class="tema-number">02</div>
+          <div class="tema-meta">
+            <span class="tema-module">Cinemática</span>
+            <h3 class="tema-title">Movimiento Circular Uniforme</h3>
+          </div>
+          <div class="tema-icon">🛰️</div>
+        </div>
+        <div class="tema-body">
+          <div class="tema-cols">
+            <div class="tema-info">
+              <div class="info-block">
+                <h4>Caso Específico</h4>
+                <p>Órbita de <strong>satélites en un videojuego espacial</strong> (tipo Kerbal Space Program): el motor del juego debe calcular la posición de cada satélite artificial alrededor de un planeta en cada frame sin almacenar millones de coordenadas discretas.</p>
+              </div>
+              <div class="info-block">
+                <h4>Concepto Físico Aplicado</h4>
+                <div class="equation-box">
+                  <code>ω = θ / t &nbsp;&nbsp;·&nbsp;&nbsp; v = rω</code>
+                </div>
+                <p>La velocidad angular <em>ω</em> define cuántos radianes recorre el satélite por segundo; multiplicada por el radio orbital <em>r</em>, entrega la velocidad tangencial instantánea.</p>
+              </div>
+              <div class="info-block">
+                <h4>Justificación</h4>
+                <p>Usar MCU permite calcular <code>x = r·cos(ωt)</code>, <code>y = r·sin(ωt)</code> en cada frame con dos operaciones trigonométricas en lugar de interpolar entre una tabla de miles de puntos. Esto ahorra memoria, escala a cualquier cantidad de satélites y garantiza órbitas perfectamente suaves a cualquier framerate.</p>
+              </div>
+            </div>
+            <div class="tema-sim">
+              <h4>Simulación: Satélite en Órbita</h4>
+              <canvas id="canvas2" width="380" height="280" class="sim-canvas"></canvas>
+              <div class="sim-controls">
+                <button class="sim-btn" onclick="toggleSim2()">⏸ Pausar</button>
+                <span class="sim-info" id="info2">ω = 0.8 rad/s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TEMA 3 -->
+      <article class="tema-card" id="tema3" data-tema="3">
+        <div class="tema-header">
+          <div class="tema-number">03</div>
+          <div class="tema-meta">
+            <span class="tema-module">Dinámica</span>
+            <h3 class="tema-title">Fuerza Centrípeta</h3>
+          </div>
+          <div class="tema-icon">🏎️</div>
+        </div>
+        <div class="tema-body">
+          <div class="tema-cols">
+            <div class="tema-info">
+              <div class="info-block">
+                <h4>Caso Específico</h4>
+                <p>Sistema de <strong>curvas en un videojuego de carreras</strong> (tipo Gran Turismo / Forza): el motor físico determina si el auto mantiene el agarre en la curva o entra en derrape, calculando la fuerza neta hacia el centro de curvatura.</p>
+              </div>
+              <div class="info-block">
+                <h4>Concepto Físico Aplicado</h4>
+                <div class="equation-box">
+                  <code>Fc = mv² / r</code>
+                </div>
+                <p>La fuerza centrípeta requerida crece con el cuadrado de la velocidad y decrece con el radio. Si supera la fricción máxima disponible, el vehículo derrapa.</p>
+              </div>
+              <div class="info-block">
+                <h4>Justificación</h4>
+                <p>Sin esta ecuación el juego necesitaría curvas pre-escritas o valores fijos por pista. Con <code>Fc</code>, el motor puede calcular dinámicamente el límite de velocidad para cualquier radio en cualquier condición de superficie, haciendo el manejo realista y consistente con la física del mundo.</p>
+              </div>
+            </div>
+            <div class="tema-sim">
+              <h4>Simulación: Auto en Curva</h4>
+              <canvas id="canvas3" width="380" height="280" class="sim-canvas"></canvas>
+              <div class="sim-controls">
+                <button class="sim-btn" onclick="changeSim3()">⚡ Aumentar velocidad</button>
+                <span class="sim-info" id="info3">Fc normal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TEMA 4 -->
+      <article class="tema-card" id="tema4" data-tema="4">
+        <div class="tema-header">
+          <div class="tema-number">04</div>
+          <div class="tema-meta">
+            <span class="tema-module">Dinámica</span>
+            <h3 class="tema-title">Fuerza de Fricción</h3>
+          </div>
+          <div class="tema-icon">🧊</div>
+        </div>
+        <div class="tema-body">
+          <div class="tema-cols">
+            <div class="tema-info">
+              <div class="info-block">
+                <h4>Caso Específico</h4>
+                <p>Movimiento de <strong>personajes sobre superficies distintas</strong> en videojuegos de plataformas (tipo Celeste / Mario): el motor calcula la desaceleración diferente sobre hielo, concreto, barro o arena para dar realismo al control.</p>
+              </div>
+              <div class="info-block">
+                <h4>Concepto Físico Aplicado</h4>
+                <div class="equation-box">
+                  <code>Ff = μ · N</code>
+                </div>
+                <p>El coeficiente de rozamiento <em>μ</em> es un parámetro por material. La fuerza normal <em>N</em> es el peso del personaje. El producto da la fricción que desacelera al personaje cuadro a cuadro.</p>
+              </div>
+              <div class="info-block">
+                <h4>Justificación</h4>
+                <p>Hardcodear velocidades por zona es frágil y no escala. Con <code>Ff = μN</code>, el diseñador solo asigna un <em>μ</em> a cada tile de superficie y el motor calcula la desaceleración correcta automáticamente, incluso en superficies inclinadas donde <em>N</em> cambia.</p>
+              </div>
+            </div>
+            <div class="tema-sim">
+              <h4>Simulación: Fricción por Superficie</h4>
+              <canvas id="canvas4" width="380" height="280" class="sim-canvas"></canvas>
+              <div class="sim-controls">
+                <button class="sim-btn" onclick="launchSim4()">▶ Lanzar objeto</button>
+                <span class="sim-info" id="info4">Selecciona superficie</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TEMA 5 -->
+      <article class="tema-card" id="tema5" data-tema="5">
+        <div class="tema-header">
+          <div class="tema-number">05</div>
+          <div class="tema-meta">
+            <span class="tema-module">Dinámica</span>
+            <h3 class="tema-title">Trabajo</h3>
+          </div>
+          <div class="tema-icon">🦾</div>
+        </div>
+        <div class="tema-body">
+          <div class="tema-cols">
+            <div class="tema-info">
+              <div class="info-block">
+                <h4>Caso Específico</h4>
+                <p>Control de un <strong>brazo robótico industrial</strong> (ABB / KUKA): el software de control calcula la energía necesaria para mover cada articulación y planifica movimientos eficientes para minimizar el consumo eléctrico durante la producción.</p>
+              </div>
+              <div class="info-block">
+                <h4>Concepto Físico Aplicado</h4>
+                <div class="equation-box">
+                  <code>W = F · d · cos(θ)</code>
+                </div>
+                <p>El trabajo realizado por el motor depende de la fuerza aplicada, la distancia recorrida y el ángulo entre la fuerza y el desplazamiento. Cuando <em>θ</em> = 0°, se aprovecha toda la fuerza.</p>
+              </div>
+              <div class="info-block">
+                <h4>Justificación</h4>
+                <p>Comandar el brazo con velocidades fijas consume energía constante independiente de la carga. Con <code>W = Fd·cos(θ)</code>, el planificador de trayectorias minimiza el ángulo entre fuerza y desplazamiento, ahorrando hasta 30% de energía en ciclos repetitivos según estudios industriales de ABB.</p>
+              </div>
+            </div>
+            <div class="tema-sim">
+              <h4>Simulación: Brazo Robótico</h4>
+              <canvas id="canvas5" width="380" height="280" class="sim-canvas"></canvas>
+              <div class="sim-controls">
+                <button class="sim-btn" onclick="toggleSim5()">⚙ Animar</button>
+                <span class="sim-info" id="info5">W = 0 J</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TEMA 6 -->
+      <article class="tema-card" id="tema6" data-tema="6">
+        <div class="tema-header">
+          <div class="tema-number">06</div>
+          <div class="tema-meta">
+            <span class="tema-module">Conservación</span>
+            <h3 class="tema-title">Conservación de la Energía</h3>
+          </div>
+          <div class="tema-icon">🎢</div>
+        </div>
+        <div class="tema-body">
+          <div class="tema-cols">
+            <div class="tema-info">
+              <div class="info-block">
+                <h4>Caso Específico</h4>
+                <p><strong>Montaña rusa virtual</strong> en un parque temático digital (Unity / Unreal Engine): el motor necesita calcular la velocidad del vagón en cada punto del recorrido sin integrar numéricamente cada instante de la simulación.</p>
+              </div>
+              <div class="info-block">
+                <h4>Concepto Físico Aplicado</h4>
+                <div class="equation-box">
+                  <code>Em = Ep + Ec</code><br/>
+                  <code>mgh = ½mv²</code>
+                </div>
+                <p>La energía mecánica total se conserva. En cualquier punto, la energía potencial perdida se transforma exactamente en energía cinética ganada.</p>
+              </div>
+              <div class="info-block">
+                <h4>Justificación</h4>
+                <p>Simular la montaña rusa frame a frame con integración numérica acumula errores y puede "violar" la energía. Usando conservación, la velocidad en cualquier punto se obtiene de <code>v = √(2g·Δh)</code>, garantizando coherencia física exacta sin acumulación de errores numéricos.</p>
+              </div>
+            </div>
+            <div class="tema-sim">
+              <h4>Simulación: Energía en Montaña Rusa</h4>
+              <canvas id="canvas6" width="380" height="280" class="sim-canvas"></canvas>
+              <div class="sim-controls">
+                <button class="sim-btn" onclick="resetSim6()">↺ Reiniciar</button>
+                <span class="sim-info" id="info6">Ep: 100% | Ec: 0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TEMA 7 -->
+      <article class="tema-card" id="tema7" data-tema="7">
+        <div class="tema-header">
+          <div class="tema-number">07</div>
+          <div class="tema-meta">
+            <span class="tema-module">Conservación</span>
+            <h3 class="tema-title">Impulso – Propulsión a Chorro</h3>
+          </div>
+          <div class="tema-icon">🚀</div>
+        </div>
+        <div class="tema-body">
+          <div class="tema-cols">
+            <div class="tema-info">
+              <div class="info-block">
+                <h4>Caso Específico</h4>
+                <p>Despegue de un <strong>cohete en un simulador espacial</strong> (Kerbal Space Program / SpaceEngine): el motor físico calcula cómo cambia la velocidad del cohete conforme quema combustible y expulsa gas a alta velocidad.</p>
+              </div>
+              <div class="info-block">
+                <h4>Concepto Físico Aplicado</h4>
+                <div class="equation-box">
+                  <code>J = F · Δt = Δp</code>
+                </div>
+                <p>El impulso <em>J</em> es igual a la fuerza de empuje multiplicada por el tiempo de quema. Equivale al cambio de cantidad de movimiento del cohete.</p>
+              </div>
+              <div class="info-block">
+                <h4>Justificación</h4>
+                <p>Hardcodear velocidades de cohete ignora la pérdida de masa por combustible. Con el impulso integrado con la ecuación de Tsiolkovsky, el simulador calcula la velocidad real en función del combustible restante, produciendo maniobras orbitales físicamente válidas que permiten aprender mecánica orbital real.</p>
+              </div>
+            </div>
+            <div class="tema-sim">
+              <h4>Simulación: Lanzamiento de Cohete</h4>
+              <canvas id="canvas7" width="380" height="280" class="sim-canvas"></canvas>
+              <div class="sim-controls">
+                <button class="sim-btn" onclick="launchRocket()">🚀 Lanzar</button>
+                <span class="sim-info" id="info7">Combustible: 100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TEMA 8 -->
+      <article class="tema-card" id="tema8" data-tema="8">
+        <div class="tema-header">
+          <div class="tema-number">08</div>
+          <div class="tema-meta">
+            <span class="tema-module">Conservación</span>
+            <h3 class="tema-title">Colisiones Inelásticas</h3>
+          </div>
+          <div class="tema-icon">💥</div>
+        </div>
+        <div class="tema-body">
+          <div class="tema-cols">
+            <div class="tema-info">
+              <div class="info-block">
+                <h4>Caso Específico</h4>
+                <p><strong>Choques de vehículos en videojuegos de carreras</strong> (Wreckfest / BeamNG.drive): el motor de física calcula la velocidad resultante después de impactos para simular deformaciones, rebotes y transferencia de momento entre vehículos.</p>
+              </div>
+              <div class="info-block">
+                <h4>Concepto Físico Aplicado</h4>
+                <div class="equation-box">
+                  <code>m₁v₁ + m₂v₂ = (m₁ + m₂)vf</code>
+                </div>
+                <p>En una colisión perfectamente inelástica los objetos quedan unidos. La velocidad final depende de las masas y velocidades iniciales de ambos vehículos.</p>
+              </div>
+              <div class="info-block">
+                <h4>Justificación</h4>
+                <p>Reproducir animaciones canned de choque para cada ángulo y velocidad es inviable. Con la conservación de momento, el motor calcula la velocidad post-choque en tiempo real para cualquier combinación de masas, velocidades y ángulos, haciendo cada accidente único y físicamente consistente.</p>
+              </div>
+            </div>
+            <div class="tema-sim">
+              <h4>Simulación: Colisión de Vehículos</h4>
+              <canvas id="canvas8" width="380" height="280" class="sim-canvas"></canvas>
+              <div class="sim-controls">
+                <button class="sim-btn" onclick="resetCollision()">↺ Reiniciar colisión</button>
+                <span class="sim-info" id="info8">Antes del impacto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ── CONCLUSIÓN ── -->
+  <section class="conclusion-section" id="conclusion">
+    <div class="container">
+      <div class="section-label">Cierre</div>
+      <h2 class="section-title">Conclusión</h2>
+      <div class="conclusion-grid">
+        <div class="conclusion-text">
+          <p>
+            A lo largo de este portafolio queda demostrado que la física mecánica no es un conocimiento
+            puramente teórico: es el lenguaje con el que los ingenieros de software describen el comportamiento
+            del mundo real dentro de sistemas digitales.
+          </p>
+          <p>
+            Los videojuegos modernos emplean vectores, MCU y conservación de energía para producir mundos
+            interactivos coherentes. Los simuladores industriales usan trabajo e impulso para optimizar
+            el consumo energético de robots. Los motores de física de películas de animación integran
+            colisiones inelásticas para generar efectos visuales convincentes sin animarlos manualmente.
+          </p>
+          <p>
+            La alternativa no-física —tablas de valores hardcodeados, animaciones precalculadas, reglas
+            empíricas por superficie— no escala: colapsa ante variaciones no previstas, consume más memoria
+            y produce comportamientos inconsistentes. Las ecuaciones físicas, en cambio, generalizan
+            elegantemente a cualquier configuración, haciendo el software más robusto, realista y mantenible.
+          </p>
+          <p>
+            Dominar estos principios es, en última instancia, una ventaja competitiva para cualquier
+            ingeniero de software que trabaje en simulación, videojuegos, robótica, realidad aumentada o
+            sistemas embebidos.
+          </p>
+        </div>
+        <div class="conclusion-pillars">
+          <div class="pillar-card">
+            <span class="pillar-icon">🎮</span>
+            <h4>Videojuegos</h4>
+            <p>MCU, fricción, colisiones y centrípeta dan realismo al gameplay</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-icon">🤖</span>
+            <h4>Robótica</h4>
+            <p>Trabajo e impulso optimizan la eficiencia energética de robots</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-icon">🛸</span>
+            <h4>Simuladores</h4>
+            <p>Vectores 3D y conservación producen trayectorias coherentes</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-icon">🌐</span>
+            <h4>AR / VR</h4>
+            <p>La física permite anclar objetos virtuales al mundo real con precisión</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-course">Universidad CENFOTEC · Física I (FUN-18) · Sección FCV2 · Periodo 2026-C2</p>
+      <p class="footer-doc">Docente facilitador: Andrés Castro Núñez</p>
+      <p class="footer-note">Portafolio de Evidencias — Avance 1 · Semanas 1–5</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
