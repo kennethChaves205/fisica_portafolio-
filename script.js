@@ -1078,3 +1078,294 @@ document.querySelectorAll('.tema-card').forEach(card => observer.observe(card));
   }
   frame();
 })();
+
+/* ================================================================
+   SIMULACIÓN 9 — Conservación del Momento Angular: Patinador
+   ================================================================ */
+(function() {
+  const c = document.getElementById('canvas9');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const cx = W/2, cy = H/2 + 10;
+
+  let armsIn = false;
+  let I = 3.2, targetI = 3.2;
+  let omega = 0.9;
+  let theta = 0;
+  const L = I * omega;
+
+  window.toggleArms9 = () => {
+    armsIn = !armsIn;
+    targetI = armsIn ? 1.1 : 3.2;
+  };
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+
+    ctx.fillStyle = 'rgba(0,212,255,0.05)';
+    ctx.beginPath(); ctx.ellipse(cx, cy+60, 140, 24, 0, 0, Math.PI*2); ctx.fill();
+
+    I += (targetI - I) * 0.06;
+    omega = L / I;
+    theta += omega * 0.05;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.beginPath(); ctx.ellipse(0, 70, 26, 8, 0, 0, Math.PI*2); ctx.fill();
+
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0,-20); ctx.lineTo(0,40); ctx.stroke();
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.arc(0,-32,10,0,Math.PI*2); ctx.fill();
+
+    const armLen = 14 + I * 14;
+    ctx.rotate(theta);
+    ctx.strokeStyle = '#00d4ff'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-armLen,0); ctx.lineTo(armLen,0); ctx.stroke();
+    ctx.fillStyle = '#00d4ff';
+    ctx.beginPath(); ctx.arc(-armLen,0,5,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(armLen,0,5,0,Math.PI*2); ctx.fill();
+
+    ctx.rotate(-theta);
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(0,40); ctx.lineTo(-10,64); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,40); ctx.lineTo(10,64); ctx.stroke();
+
+    ctx.restore();
+
+    document.getElementById('info9').textContent =
+      `I = ${I.toFixed(2)} kg·m² | ω = ${omega.toFixed(2)} rad/s | L = ${L.toFixed(2)}`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================================================================
+   SIMULACIÓN 10 — Torque: Brazo de Grúa
+   ================================================================ */
+(function() {
+  const c = document.getElementById('canvas10');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  const pivotX = 60, pivotY = H - 40;
+  const armLen = 260;
+  const armAngle = -0.28;
+
+  let loadDist = 90;
+  let dir = 1;
+  const F = 900;
+
+  window.moveLoad10 = () => {};
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    ctx.fillRect(0, pivotY+10, W, 6);
+
+    ctx.fillStyle = '#111d35';
+    ctx.fillRect(pivotX-30, pivotY, 60, 40);
+    ctx.strokeStyle = '#1a2c50'; ctx.strokeRect(pivotX-30, pivotY, 60, 40);
+
+    ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(pivotX, pivotY); ctx.lineTo(pivotX, 30); ctx.stroke();
+
+    const ex = pivotX + Math.cos(armAngle)*armLen;
+    const ey = 30 + Math.sin(armAngle)*armLen;
+    ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(pivotX, 30); ctx.lineTo(ex, ey); ctx.stroke();
+
+    loadDist += dir * 0.6;
+    if (loadDist > armLen - 20) dir = -1;
+    if (loadDist < 40) dir = 1;
+
+    const lx = pivotX + Math.cos(armAngle)*loadDist;
+    const ly = 30 + Math.sin(armAngle)*loadDist;
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly+70); ctx.stroke();
+
+    const d = loadDist * Math.cos(armAngle);
+    const torque = F * d;
+    const maxTorque = F * (armLen-20) * Math.cos(armAngle);
+    const risk = torque / maxTorque;
+
+    const loadColor = risk > 0.8 ? '#f87171' : risk > 0.55 ? '#fbbf24' : '#10e898';
+    ctx.fillStyle = loadColor;
+    ctx.shadowColor = loadColor; ctx.shadowBlur = risk > 0.8 ? 14 : 0;
+    ctx.fillRect(lx-14, ly+70, 28, 24);
+    ctx.shadowBlur = 0;
+
+    const bx = W-30, by = 20, bh=100, bw=12;
+    ctx.fillStyle = '#0d1527'; ctx.fillRect(bx,by,bw,bh);
+    ctx.fillStyle = loadColor;
+    ctx.fillRect(bx, by+bh-bh*risk, bw, bh*risk);
+    ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font='9px Inter, sans-serif';
+    ctx.fillText('VUELCO', bx-14, by-4);
+
+    document.getElementById('info10').textContent =
+      `d = ${d.toFixed(0)} · τ = ${(torque/1000).toFixed(1)} kN·m ${risk>0.8 ? '⚠ riesgo de vuelco' : ''}`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================================================================
+   SIMULACIÓN 11 — Gravitación: Órbita de Satélite a Distinta Altitud
+   ================================================================ */
+(function() {
+  const c = document.getElementById('canvas11');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const cx = W/2, cy = H/2;
+
+  const GM = 1.0;
+  const radii = [55, 85, 120];
+  let ri = 0;
+  let r = radii[ri];
+  let theta = 0;
+
+  window.changeOrbit11 = () => {
+    ri = (ri + 1) % radii.length;
+    r = radii[ri];
+  };
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+
+    if (!frame._stars) {
+      frame._stars = Array.from({length:35}, () => ({
+        x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.1+0.3, a: Math.random()
+      }));
+    }
+    frame._stars.forEach(s => {
+      ctx.fillStyle = `rgba(255,255,255,${0.15+s.a*0.4})`;
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+    });
+
+    ctx.fillStyle = '#0098bb';
+    ctx.shadowColor = '#00d4ff'; ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.arc(cx,cy,26,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.strokeStyle = 'rgba(16,232,152,0.25)'; ctx.setLineDash([4,5]);
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const v = Math.sqrt(GM / r);
+    const omega = v / r;
+    theta += omega * 0.5;
+
+    const sx = cx + r * Math.cos(theta);
+    const sy = cy + r * Math.sin(theta) * 0.55;
+
+    ctx.fillStyle = '#10e898';
+    ctx.shadowColor = '#10e898'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#10e898'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(sx-8,sy); ctx.lineTo(sx+8,sy); ctx.stroke();
+
+    document.getElementById('info11').textContent =
+      `r = ${(r/40).toFixed(1)} R⊕ · v = √(GM/r) = ${v.toFixed(2)}`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================================================================
+   SIMULACIÓN 12 — Velocidad de Escape: ¿Escapa la Sonda?
+   ================================================================ */
+(function() {
+  const c = document.getElementById('canvas12');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const cx = W/2, cy = H - 50;
+
+  const GM = 1.0;
+  const planetR = 26;
+  const vEsc = Math.sqrt(2 * GM / planetR) * 6;
+
+  let launched = false;
+  let px = cx, py = cy, vx = 0, vy = 0;
+  let probeSpeed = 0;
+  let status = 'lista';
+  let trail = [];
+
+  window.launchProbe12 = () => {
+    if (launched) return;
+    launched = true;
+    status = 'volando';
+    probeSpeed = 8 + Math.random() * 6;
+    vx = 0; vy = -probeSpeed;
+    px = cx; py = cy - planetR - 4;
+    trail = [];
+  };
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+
+    if (!frame._stars) {
+      frame._stars = Array.from({length:30}, () => ({
+        x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.1+0.3, a: Math.random()
+      }));
+    }
+    frame._stars.forEach(s => {
+      ctx.fillStyle = `rgba(255,255,255,${0.15+s.a*0.4})`;
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+    });
+
+    ctx.fillStyle = '#5b28b8';
+    ctx.shadowColor = '#7c3aed'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(cx,cy,planetR,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    if (launched) {
+      const dx = cx - px, dy = cy - py;
+      const dist = Math.max(18, Math.sqrt(dx*dx + dy*dy));
+      const g = (GM * 1400) / (dist * dist);
+      vx += (dx/dist) * g * 0.016;
+      vy += (dy/dist) * g * 0.016;
+      px += vx; py += vy;
+
+      trail.push([px,py]);
+      if (trail.length > 50) trail.shift();
+
+      const speed = Math.sqrt(vx*vx + vy*vy);
+
+      if (dist < planetR + 6) {
+        status = 'cayó de vuelta';
+        launched = false;
+      } else if (py < -20 || px < -20 || px > W+20) {
+        status = 'escapó ✅';
+        launched = false;
+      }
+
+      probeSpeed = speed;
+    }
+
+    for (let i=1;i<trail.length;i++) {
+      ctx.strokeStyle = `rgba(0,212,255,${0.05+0.4*(i/trail.length)})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(trail[i-1][0],trail[i-1][1]); ctx.lineTo(trail[i][0],trail[i][1]); ctx.stroke();
+    }
+
+    ctx.fillStyle = '#00d4ff';
+    ctx.shadowColor = '#00d4ff'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(px,py,5,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    document.getElementById('info12').textContent =
+      `v = ${probeSpeed.toFixed(2)} · v_esc = ${vEsc.toFixed(2)} · ${status}`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
