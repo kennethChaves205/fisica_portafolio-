@@ -367,6 +367,12 @@ body {
 .tema-card[data-tema="10"] { --accent: var(--violet); }
 .tema-card[data-tema="11"] { --accent: var(--cyan); }
 .tema-card[data-tema="12"] { --accent: var(--green); }
+.tema-card[data-tema="13"] { --accent: var(--violet); }
+.tema-card[data-tema="14"] { --accent: var(--cyan); }
+.tema-card[data-tema="15"] { --accent: var(--green); }
+.tema-card[data-tema="16"] { --accent: var(--amber); }
+.tema-card[data-tema="17"] { --accent: var(--red); }
+.tema-card[data-tema="18"] { --accent: var(--violet); }
 
 /* divisor entre Avance 1 y Avance 2 */
 .avance-divider {

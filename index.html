@@ -37,7 +37,7 @@
             Portafolio de<br />
             <span class="hero-accent">Evidencias</span>
         </h1>
-        <p class="hero-subtitle">Física I — Avance 2</p>
+        <p class="hero-subtitle">Física I — Entrega Final</p>
         <div class="hero-meta">
             <span class="meta-badge">Periodo 2026 – C2</span>
             <span class="meta-badge">Sección FCV2</span>
@@ -62,15 +62,15 @@
         </p>
         <div class="intro-stats">
             <div class="stat-card">
-                <span class="stat-number">12</span>
+                <span class="stat-number">18</span>
                 <span class="stat-label">Temas documentados</span>
             </div>
             <div class="stat-card">
-                <span class="stat-number">8</span>
+                <span class="stat-number">11</span>
                 <span class="stat-label">Semanas cubiertas</span>
             </div>
             <div class="stat-card">
-                <span class="stat-number">12</span>
+                <span class="stat-number">18</span>
                 <span class="stat-label">Simulaciones interactivas</span>
             </div>
         </div>
@@ -82,7 +82,7 @@
     <div class="container">
         <div class="section-label">Módulos</div>
         <h2 class="section-title">Temas del Portafolio</h2>
-        <p class="section-sub">Cinemática · Dinámica · Leyes de Conservación · Gravitación</p>
+        <p class="section-sub">Cinemática · Dinámica · Leyes de Conservación · Gravitación · Oscilaciones · Mecánica de Fluidos</p>
 
         <!-- TEMA 1 -->
         <article class="tema-card" id="tema1" data-tema="1">
@@ -584,6 +584,259 @@
             </div>
         </article>
 
+        <!-- DIVISOR ENTREGA FINAL -->
+        <div class="avance-divider">
+            <div class="section-label">Nuevas entregas</div>
+            <h3 class="avance-divider-title">Temas de la Entrega Final — Semanas 9 a 11</h3>
+            <p class="section-sub">Oscilaciones · Ondas · Mecánica de Fluidos</p>
+        </div>
+
+        <!-- TEMA 13 -->
+        <article class="tema-card" id="tema13" data-tema="13">
+            <div class="tema-header">
+                <div class="tema-number">13</div>
+                <div class="tema-meta">
+                    <span class="tema-module">Oscilaciones</span>
+                    <h3 class="tema-title">MAS Amortiguado</h3>
+                </div>
+                <div class="tema-icon">📳</div>
+            </div>
+            <div class="tema-body">
+                <div class="tema-cols">
+                    <div class="tema-info">
+                        <div class="info-block">
+                            <h4>Caso Específico</h4>
+                            <p><strong>Motor de animaciones de interfaz</strong> (tipo Framer Motion o las "spring animations" de iOS): cuando un modal o botón aparece en pantalla, debe rebotar suavemente y detenerse de forma natural, en vez de frenar en seco o rebotar para siempre.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Concepto Físico Aplicado</h4>
+                            <div class="equation-box">
+                                <code>x(t) = A·e^(−γt)·cos(ωt + φ)</code>
+                            </div>
+                            <p>El movimiento armónico simple amortiguado combina una oscilación (<em>cos</em>) con una envolvente exponencial decreciente (<em>e^(−γt)</em>) que reduce la amplitud con el tiempo hasta el reposo.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Justificación</h4>
+                            <p>Sin este modelo, cada transición de UI necesitaría una curva de animación (easing) dibujada a mano. Con <code>x(t) = A·e^(−γt)cos(ωt+φ)</code>, el motor genera el rebote correcto para cualquier duración o distancia, ajustando solo la masa, rigidez y fricción del "resorte" virtual.</p>
+                        </div>
+                    </div>
+                    <div class="tema-sim">
+                        <h4>Simulación: Resorte con Amortiguamiento</h4>
+                        <canvas id="canvas13" width="380" height="280" class="sim-canvas"></canvas>
+                        <div class="sim-controls">
+                            <button class="sim-btn" onclick="perturb13()">👆 Soltar / perturbar</button>
+                            <span class="sim-info" id="info13">x = 0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- TEMA 14 -->
+        <article class="tema-card" id="tema14" data-tema="14">
+            <div class="tema-header">
+                <div class="tema-number">14</div>
+                <div class="tema-meta">
+                    <span class="tema-module">Oscilaciones</span>
+                    <h3 class="tema-title">Péndulo de Torsión</h3>
+                </div>
+                <div class="tema-icon">🔩</div>
+            </div>
+            <div class="tema-body">
+                <div class="tema-cols">
+                    <div class="tema-info">
+                        <div class="info-block">
+                            <h4>Caso Específico</h4>
+                            <p><strong>Actuador de retorno en una articulación robótica o gimbal de dron</strong>: al desplazar angularmente el brazo o el gimbal, un resorte de torsión virtual debe regresarlo suavemente a su posición neutra, oscilando antes de estabilizarse.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Concepto Físico Aplicado</h4>
+                            <div class="equation-box">
+                                <code>τ = −κθ &nbsp;&nbsp;·&nbsp;&nbsp; T = 2π√(I/κ)</code>
+                            </div>
+                            <p>El torque restaurador es proporcional al ángulo desplazado <em>θ</em> con constante de torsión <em>κ</em>. El periodo de oscilación depende del momento de inercia <em>I</em> y de <em>κ</em>, igual que un péndulo pero en rotación pura.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Justificación</h4>
+                            <p>Sin la ecuación del péndulo de torsión, el regreso a la posición neutra tendría que animarse manualmente para cada articulación. Con <code>T = 2π√(I/κ)</code>, el simulador calcula el periodo y el ángulo exacto en cualquier instante para cualquier rigidez de resorte o inercia del brazo.</p>
+                        </div>
+                    </div>
+                    <div class="tema-sim">
+                        <h4>Simulación: Disco en Torsión</h4>
+                        <canvas id="canvas14" width="380" height="280" class="sim-canvas"></canvas>
+                        <div class="sim-controls">
+                            <button class="sim-btn" onclick="twistDisk14()">🔄 Torcer disco</button>
+                            <span class="sim-info" id="info14">θ = 0.00 rad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- TEMA 15 -->
+        <article class="tema-card" id="tema15" data-tema="15">
+            <div class="tema-header">
+                <div class="tema-number">15</div>
+                <div class="tema-meta">
+                    <span class="tema-module">Ondas</span>
+                    <h3 class="tema-title">Ondas Estacionarias en Instrumentos Musicales</h3>
+                </div>
+                <div class="tema-icon">🎸</div>
+            </div>
+            <div class="tema-body">
+                <div class="tema-cols">
+                    <div class="tema-info">
+                        <div class="info-block">
+                            <h4>Caso Específico</h4>
+                            <p><strong>Sintetizador de cuerda virtual</strong> (modelado físico tipo Karplus-Strong, usado en plugins de guitarra/piano virtual): el software calcula las frecuencias armónicas de una cuerda según su longitud y tensión, en vez de reproducir muestras de audio grabadas.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Concepto Físico Aplicado</h4>
+                            <div class="equation-box">
+                                <code>f_n = n·v / (2L)</code>
+                            </div>
+                            <p>Una cuerda fija en ambos extremos solo vibra en frecuencias donde cabe un número entero de medias longitudes de onda. <em>n</em> es el armónico, <em>v</em> la velocidad de la onda en la cuerda y <em>L</em> su longitud.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Justificación</h4>
+                            <p>Grabar muestras de audio para cada nota y afinación posible no escala y ocupa mucha memoria. Con <code>f_n = nv/2L</code>, el sintetizador genera cualquier nota o armónico en tiempo real, ajustando solo la longitud o tensión de la cuerda virtual.</p>
+                        </div>
+                    </div>
+                    <div class="tema-sim">
+                        <h4>Simulación: Armónicos de una Cuerda</h4>
+                        <canvas id="canvas15" width="380" height="280" class="sim-canvas"></canvas>
+                        <div class="sim-controls">
+                            <button class="sim-btn" onclick="nextHarmonic15()">🎵 Siguiente armónico</button>
+                            <span class="sim-info" id="info15">n = 1 · f₁</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- TEMA 16 -->
+        <article class="tema-card" id="tema16" data-tema="16">
+            <div class="tema-header">
+                <div class="tema-number">16</div>
+                <div class="tema-meta">
+                    <span class="tema-module">Mecánica de Fluidos</span>
+                    <h3 class="tema-title">Presión Hidrostática en Contenedores</h3>
+                </div>
+                <div class="tema-icon">🌊</div>
+            </div>
+            <div class="tema-body">
+                <div class="tema-cols">
+                    <div class="tema-info">
+                        <div class="info-block">
+                            <h4>Caso Específico</h4>
+                            <p><strong>Simulador de gestión de infraestructura</strong> (tipo Cities: Skylines o un simulador de ingeniería civil): el software calcula la presión hidrostática sobre el muro de una represa o tanque para determinar si resiste según la altura del agua.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Concepto Físico Aplicado</h4>
+                            <div class="equation-box">
+                                <code>P = ρ · g · h</code>
+                            </div>
+                            <p>La presión hidrostática aumenta linealmente con la profundidad <em>h</em>, la densidad del fluido <em>ρ</em> y la gravedad <em>g</em>, sin depender de la forma o el volumen total del contenedor.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Justificación</h4>
+                            <p>Usar un valor de resistencia fijo por represa no generaliza a distintas alturas o materiales. Con <code>P = ρgh</code>, el motor calcula la presión real en cualquier profundidad, permitiendo simular represas, tanques o piscinas de cualquier tamaño con la misma fórmula.</p>
+                        </div>
+                    </div>
+                    <div class="tema-sim">
+                        <h4>Simulación: Presión Según Profundidad</h4>
+                        <canvas id="canvas16" width="380" height="280" class="sim-canvas"></canvas>
+                        <div class="sim-controls">
+                            <button class="sim-btn" onclick="raiseWater16()">💧 Subir nivel de agua</button>
+                            <span class="sim-info" id="info16">h = 0.0 m · P = 0 kPa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- TEMA 17 -->
+        <article class="tema-card" id="tema17" data-tema="17">
+            <div class="tema-header">
+                <div class="tema-number">17</div>
+                <div class="tema-meta">
+                    <span class="tema-module">Mecánica de Fluidos</span>
+                    <h3 class="tema-title">Principio de Bernoulli — Presión y Velocidad</h3>
+                </div>
+                <div class="tema-icon">⚽</div>
+            </div>
+            <div class="tema-body">
+                <div class="tema-cols">
+                    <div class="tema-info">
+                        <div class="info-block">
+                            <h4>Caso Específico</h4>
+                            <p><strong>Motor de física de un videojuego de fútbol</strong> (tipo FIFA/eFootball): al patear el balón con efecto (chanfle), el aire se mueve más rápido de un lado que del otro, generando una fuerza lateral que curva la trayectoria (efecto Magnus).</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Concepto Físico Aplicado</h4>
+                            <div class="equation-box">
+                                <code>P + ½ρv² + ρgh = constante</code>
+                            </div>
+                            <p>Donde el aire se mueve más rápido (mayor <em>v</em>), la presión <em>P</em> es menor. La diferencia de presión entre ambos lados del balón en rotación genera la fuerza lateral que produce la curva.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Justificación</h4>
+                            <p>Sin el principio de Bernoulli, la curva del balón tendría que programarse como una trayectoria fija predefinida por tipo de tiro. Con la relación presión-velocidad, el motor calcula la fuerza lateral en tiempo real según la velocidad de rotación, generalizando a cualquier efecto (chanfle, top spin) con una sola fórmula.</p>
+                        </div>
+                    </div>
+                    <div class="tema-sim">
+                        <h4>Simulación: Balón con Efecto</h4>
+                        <canvas id="canvas17" width="380" height="280" class="sim-canvas"></canvas>
+                        <div class="sim-controls">
+                            <button class="sim-btn" onclick="kickBall17()">⚽ Patear con efecto</button>
+                            <span class="sim-info" id="info17">spin = 0.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- TEMA 18 -->
+        <article class="tema-card" id="tema18" data-tema="18">
+            <div class="tema-header">
+                <div class="tema-number">18</div>
+                <div class="tema-meta">
+                    <span class="tema-module">Mecánica de Fluidos</span>
+                    <h3 class="tema-title">Golpe de Ariete en Tuberías</h3>
+                </div>
+                <div class="tema-icon">🚿</div>
+            </div>
+            <div class="tema-body">
+                <div class="tema-cols">
+                    <div class="tema-info">
+                        <div class="info-block">
+                            <h4>Caso Específico</h4>
+                            <p><strong>Simulador industrial de tuberías</strong> (tipo un juego de gestión de plantas o software de mantenimiento predictivo): el sistema detecta cuándo el cierre brusco de una válvula genera un pico de presión (golpe de ariete) que podría romper la tubería.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Concepto Físico Aplicado</h4>
+                            <div class="equation-box">
+                                <code>Δp = ρ · c · Δv</code>
+                            </div>
+                            <p>La fórmula de Joukowsky relaciona el pico de presión <em>Δp</em> con la densidad del fluido <em>ρ</em>, la velocidad de propagación de la onda de presión <em>c</em>, y el cambio brusco de velocidad del fluido <em>Δv</em> al cerrar la válvula.</p>
+                        </div>
+                        <div class="info-block">
+                            <h4>Justificación</h4>
+                            <p>Definir reglas arbitrarias de "tubería rota" al cerrar válvulas no refleja el fenómeno real. Con <code>Δp = ρcΔv</code>, el simulador calcula el pico de presión real según la velocidad de cierre y las propiedades del fluido, generalizando a cualquier tubería, líquido o velocidad de cierre de válvula.</p>
+                        </div>
+                    </div>
+                    <div class="tema-sim">
+                        <h4>Simulación: Cierre de Válvula</h4>
+                        <canvas id="canvas18" width="380" height="280" class="sim-canvas"></canvas>
+                        <div class="sim-controls">
+                            <button class="sim-btn" onclick="closeValve18()">🔧 Cerrar válvula de golpe</button>
+                            <span class="sim-info" id="info18">Δp = 0 kPa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
     </div>
 </section>
 
@@ -643,6 +896,16 @@
                     <h4>Exploración Espacial</h4>
                     <p>Torque, momento angular y gravitación modelan satélites y misiones reales</p>
                 </div>
+                <div class="pillar-card">
+                    <span class="pillar-icon">🎛️</span>
+                    <h4>Animación e Interfaces</h4>
+                    <p>El MAS amortiguado da naturalidad a transiciones y rebotes de UI</p>
+                </div>
+                <div class="pillar-card">
+                    <span class="pillar-icon">🌊</span>
+                    <h4>Ingeniería de Fluidos</h4>
+                    <p>Presión hidrostática y Bernoulli simulan agua, aire y tuberías con realismo</p>
+                </div>
             </div>
         </div>
     </div>
@@ -653,7 +916,7 @@
     <div class="container">
         <p class="footer-course">Universidad CENFOTEC · Física I (FUN-18) · Sección FCV2 · Periodo 2026-C2</p>
         <p class="footer-doc">Docente facilitador: Andrés Castro Núñez</p>
-        <p class="footer-note">Portafolio de Evidencias — Avance 2 · Semanas 1–8</p>
+        <p class="footer-note">Portafolio de Evidencias — Entrega Final · Semanas 1–11</p>
     </div>
 </footer>
 

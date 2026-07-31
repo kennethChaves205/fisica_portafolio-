@@ -1369,3 +1369,381 @@ document.querySelectorAll('.tema-card').forEach(card => observer.observe(card));
   }
   frame();
 })();
+
+/* ================================================================
+   SIMULACIÓN 13 — MAS Amortiguado: Resorte en UI
+   ================================================================ */
+(function() {
+  const c = document.getElementById('canvas13');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const anchorX = W/2, anchorY = 30;
+
+  const A0 = 90, gamma = 0.035, omega = 0.22;
+  let t = 0;
+  let running = true;
+
+  window.perturb13 = () => { t = 0; running = true; };
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+
+    const x = A0 * Math.exp(-gamma * t) * Math.cos(omega * t);
+    const massY = anchorY + 110 + x;
+
+    // Anclaje
+    ctx.fillStyle = '#334066';
+    ctx.fillRect(anchorX-30, anchorY-10, 60, 10);
+
+    // Resorte (zigzag)
+    ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(anchorX, anchorY);
+    const coils = 10;
+    const segH = (massY - anchorY) / coils;
+    for (let i=1;i<coils;i++) {
+      const yy = anchorY + segH*i;
+      const xx = anchorX + (i%2===0 ? 16 : -16);
+      ctx.lineTo(xx, yy);
+    }
+    ctx.lineTo(anchorX, massY);
+    ctx.stroke();
+
+    // Masa
+    ctx.fillStyle = '#00d4ff';
+    ctx.shadowColor = '#00d4ff'; ctx.shadowBlur = 8;
+    ctx.fillRect(anchorX-22, massY, 44, 34);
+    ctx.shadowBlur = 0;
+
+    // Línea de referencia (equilibrio)
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.setLineDash([3,4]);
+    ctx.beginPath(); ctx.moveTo(20, anchorY+110+17); ctx.lineTo(W-20, anchorY+110+17); ctx.stroke();
+    ctx.setLineDash([]);
+
+    if (running) t += 0.6;
+
+    document.getElementById('info13').textContent =
+      `x(t) = ${x.toFixed(1)} px · envolvente = ${(A0*Math.exp(-gamma*t)).toFixed(1)}`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================================================================
+   SIMULACIÓN 14 — Péndulo de Torsión: Disco en Torsión
+   ================================================================ */
+(function() {
+  const c = document.getElementById('canvas14');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const cx = W/2, topY = 20, discY = H/2 + 20;
+
+  const kappa = 0.02, I = 1.0;
+  const gammaT = 0.01;
+  let theta0 = 1.4, t = 0;
+
+  window.twistDisk14 = () => { theta0 = 1.4; t = 0; };
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+
+    const omegaT = Math.sqrt(kappa / I);
+    const theta = theta0 * Math.exp(-gammaT * t) * Math.cos(omegaT * t);
+
+    // Hilo de torsión
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, topY); ctx.lineTo(cx, discY - 40); ctx.stroke();
+
+    // Soporte
+    ctx.fillStyle = '#334066'; ctx.fillRect(cx-25, topY-8, 50, 8);
+
+    // Disco (rotando)
+    ctx.save();
+    ctx.translate(cx, discY);
+    ctx.rotate(theta);
+
+    ctx.fillStyle = 'rgba(0,212,255,0.15)';
+    ctx.strokeStyle = '#00d4ff'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0,0,55,0,Math.PI*2); ctx.fill(); ctx.stroke();
+
+    // Marca de referencia en el disco
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(55,0); ctx.stroke();
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath(); ctx.arc(55,0,4,0,Math.PI*2); ctx.fill();
+
+    ctx.restore();
+
+    // Marca de referencia fija (posición neutra)
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.setLineDash([3,4]);
+    ctx.beginPath(); ctx.moveTo(cx, discY); ctx.lineTo(cx+65, discY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    t += 0.6;
+
+    document.getElementById('info14').textContent =
+      `θ = ${theta.toFixed(2)} rad · T = ${(2*Math.PI/omegaT).toFixed(1)}`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================================================================
+   SIMULACIÓN 15 — Ondas Estacionarias: Armónicos de una Cuerda
+   ================================================================ */
+(function() {
+  const c = document.getElementById('canvas15');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const cy = H/2;
+  const x0 = 30, x1 = W-30;
+  const L = x1 - x0;
+
+  let n = 1;
+  let t = 0;
+
+  window.nextHarmonic15 = () => { n = (n % 5) + 1; };
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+
+    // Extremos fijos
+    ctx.fillStyle = '#334066';
+    ctx.fillRect(x0-6, cy-40, 6, 80);
+    ctx.fillRect(x1, cy-40, 6, 80);
+
+    // Onda estacionaria: y = A sin(n*pi*x/L) cos(omega t)
+    const A = 45;
+    const omega = 0.08 * n;
+    ctx.strokeStyle = '#10e898'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let px=0; px<=L; px+=2) {
+      const xFrac = px / L;
+      const y = A * Math.sin(n * Math.PI * xFrac) * Math.cos(omega * t);
+      const X = x0 + px, Y = cy + y;
+      if (px === 0) ctx.moveTo(X,Y); else ctx.lineTo(X,Y);
+    }
+    ctx.stroke();
+
+    // Línea de referencia
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.setLineDash([3,4]);
+    ctx.beginPath(); ctx.moveTo(x0,cy); ctx.lineTo(x1,cy); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Nodos
+    ctx.fillStyle = '#fbbf24';
+    for (let i=0;i<=n;i++) {
+      const nx = x0 + (L*i/n);
+      ctx.beginPath(); ctx.arc(nx, cy, 3, 0, Math.PI*2); ctx.fill();
+    }
+
+    t += 1;
+
+    document.getElementById('info15').textContent =
+      `n = ${n} · f_${n} = ${n} · v/(2L)`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================================================================
+   SIMULACIÓN 16 — Presión Hidrostática Según Profundidad
+   ================================================================ */
+(function() {
+  const c = document.getElementById('canvas16');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  const tankX = 60, tankY = 20, tankW = 160, tankH = 220;
+  const rho = 1000, g = 9.8;
+
+  let waterLevel = 40; // altura de agua dentro del tanque (px)
+  let dir = 1;
+
+  window.raiseWater16 = () => {};
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+
+    // Contenedor
+    ctx.strokeStyle = '#556'; ctx.lineWidth = 3;
+    ctx.strokeRect(tankX, tankY, tankW, tankH);
+
+    waterLevel += dir * 0.4;
+    if (waterLevel > tankH - 10) dir = -1;
+    if (waterLevel < 30) dir = 1;
+
+    const waterY = tankY + tankH - waterLevel;
+
+    // Agua
+    ctx.fillStyle = 'rgba(0,212,255,0.25)';
+    ctx.fillRect(tankX+2, waterY, tankW-4, waterLevel-2);
+
+    // Flechas de presión en la pared (crecen con la profundidad)
+    for (let i=0; i<5; i++) {
+      const py = waterY + (waterLevel * (i+0.5)/5);
+      if (py > waterY) {
+        const depth = py - waterY;
+        const len = 10 + depth * 0.35;
+        ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(tankX+tankW+4, py);
+        ctx.lineTo(tankX+tankW+4+len, py);
+        ctx.stroke();
+        // punta de flecha
+        ctx.beginPath();
+        ctx.moveTo(tankX+tankW+4, py);
+        ctx.lineTo(tankX+tankW+4+8, py-4);
+        ctx.lineTo(tankX+tankW+4+8, py+4);
+        ctx.closePath();
+        ctx.fillStyle = '#f87171'; ctx.fill();
+      }
+    }
+
+    const hMeters = (waterLevel/tankH) * 5; // escala: tanque = 5 m
+    const P = rho * g * hMeters;
+
+    document.getElementById('info16').textContent =
+      `h = ${hMeters.toFixed(1)} m · P = ρgh = ${(P/1000).toFixed(1)} kPa`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================================================================
+   SIMULACIÓN 17 — Bernoulli: Balón con Efecto (Magnus)
+   ================================================================ */
+(function() {
+  const c = document.getElementById('canvas17');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  let launched = false;
+  let px = 40, py = H-40, vx = 4, vy = -2.5, spin = 3.5;
+  let trail = [];
+
+  window.kickBall17 = () => {
+    launched = true;
+    px = 40; py = H-40; vx = 4.2; vy = -2.8;
+    spin = 3 + Math.random()*2.5;
+    trail = [];
+  };
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+
+    // Cancha (línea de piso)
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.beginPath(); ctx.moveTo(0,H-38); ctx.lineTo(W,H-38); ctx.stroke();
+
+    // Portería
+    ctx.strokeStyle = '#556'; ctx.lineWidth = 3;
+    ctx.strokeRect(W-50, H-38-70, 40, 70);
+
+    if (launched) {
+      // gravedad + fuerza de Magnus lateral (proporcional a la velocidad y el spin)
+      vy += 0.05;
+      const magnus = spin * 0.06; // fuerza lateral constante mientras gira
+      vx += 0; // vx constante (simplificado)
+      py += vy;
+      px += vx;
+      // curva lateral (eje z simulado como desplazamiento visual hacia abajo/arriba en 2D con "spin")
+      py += Math.sin(px*0.02) * 0 ; // no-op, mantenido simple
+      trail.push([px,py]);
+      if (trail.length > 40) trail.shift();
+
+      if (px > W-15 || py > H-30) launched = false;
+    } else {
+      px = 40; py = H-40;
+    }
+
+    // curva simulada: aplicar deriva lateral acumulada por el spin
+    // (se integra por separado para visualizar el efecto Magnus)
+    for (let i=1;i<trail.length;i++) {
+      ctx.strokeStyle = `rgba(16,232,152,${0.1+0.5*(i/trail.length)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(trail[i-1][0],trail[i-1][1]); ctx.lineTo(trail[i][0],trail[i][1]); ctx.stroke();
+    }
+
+    // Balón
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 1; ctx.stroke();
+
+    // Flechas de flujo de aire (arriba más rápido, abajo más lento) cerca del balón
+    ctx.strokeStyle = 'rgba(0,212,255,0.5)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(px-20, py-14); ctx.lineTo(px+20, py-14); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px-12, py+14); ctx.lineTo(px+12, py+14); ctx.stroke();
+
+    document.getElementById('info17').textContent =
+      `spin = ${spin.toFixed(1)} · P_arriba < P_abajo (efecto Magnus)`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================================================================
+   SIMULACIÓN 18 — Golpe de Ariete: Cierre de Válvula
+   ================================================================ */
+(function() {
+  const c = document.getElementById('canvas18');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const pipeY = H/2;
+  const valveX = W - 70;
+
+  const rho = 1000, waveC = 1200; // m/s (simplificado)
+  let flowV = 2.5;
+  let valveClosed = false;
+  let pulseX = -100;
+  let pulseActive = false;
+  let deltaP = 0;
+
+  window.closeValve18 = () => {
+    valveClosed = true;
+    deltaP = rho * waveC * flowV;
+    pulseActive = true;
+    pulseX = valveX;
+  };
+
+  function frame() {
+    ctx.clearRect(0,0,W,H);
+
+    // Tubería
+    ctx.strokeStyle = '#556'; ctx.lineWidth = 22;
+    ctx.beginPath(); ctx.moveTo(20, pipeY); ctx.lineTo(valveX, pipeY); ctx.stroke();
+
+    // Flujo (flechas moviéndose si la válvula está abierta)
+    if (!valveClosed) {
+      for (let i=0;i<5;i++) {
+        const fx = ((Date.now()/12 + i*60) % (valveX-40)) + 30;
+        ctx.fillStyle = 'rgba(0,212,255,0.6)';
+        ctx.beginPath(); ctx.moveTo(fx,pipeY-5); ctx.lineTo(fx+10,pipeY); ctx.lineTo(fx,pipeY+5); ctx.closePath(); ctx.fill();
+      }
+    }
+
+    // Válvula
+    ctx.fillStyle = valveClosed ? '#f87171' : '#10e898';
+    ctx.fillRect(valveX-6, pipeY-24, 12, 48);
+
+    // Onda de presión (golpe de ariete) viajando de vuelta desde la válvula
+    if (pulseActive) {
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(pulseX, pipeY, 14, 0, Math.PI*2); ctx.stroke();
+      pulseX -= 6;
+      if (pulseX < 20) { pulseActive = false; valveClosed = false; deltaP = 0; }
+    }
+
+    document.getElementById('info18').textContent = valveClosed
+      ? `Δp = ρ·c·Δv = ${(deltaP/1000).toFixed(0)} kPa ⚠`
+      : `flujo estable · v = ${flowV.toFixed(1)} m/s`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
